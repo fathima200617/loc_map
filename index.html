@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Location Mapping Using Latitude and Longitude</title>
+
+    <!-- Map library style -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+
+<body>
+
+    <h2>Location Mapping Using Latitude and Longitude</h2>
+
+    <!-- Input section -->
+    <label>Latitude:</label>
+    <input type="number" id="latitude" placeholder="Enter latitude">
+
+    <br><br>
+
+    <label>Longitude:</label>
+    <input type="number" id="longitude" placeholder="Enter longitude">
+
+    <br><br>
+
+    <button onclick="showLocation()">Show Location</button>
+
+    <br><br>
+
+    <!-- Map area -->
+    <div id="map" style="height: 400px; width: 90%; border: 1px solid black;"></div>
+
+    <!-- Map library script -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+
+        // Create the map
+        var map = L.map("map");
+
+        // Set default location
+        var defaultLatitude = 20;
+        var defaultLongitude = 78;
+
+        // Set map view
+        map.setView([defaultLatitude, defaultLongitude], 5);
+
+        // Load map tiles
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+        // Create marker
+        var marker = L.marker([defaultLatitude, defaultLongitude]);
+
+        // Add marker to map
+        marker.addTo(map);
+
+        // Function to show location
+        function showLocation() {
+
+            // Read latitude value
+            var latValue = document.getElementById("latitude").value;
+
+            // Read longitude value
+            var lonValue = document.getElementById("longitude").value;
+
+            // Convert latitude to number
+            var latitude = Number(latValue);
+
+            // Convert longitude to number
+            var longitude = Number(lonValue);
+
+            // Check if values are valid
+            if (latitude === 0 && longitude === 0) {
+                alert("Please enter valid latitude and longitude");
+                return;
+            }
+
+            // Set new map position
+            map.setView([latitude, longitude], 13);
+
+            // Move marker
+            marker.setLatLng([latitude, longitude]);
+
+            // Show popup
+            marker.bindPopup("Latitude: " + latitude + "<br>Longitude: " + longitude);
+
+            // Open popup
+            marker.openPopup();
+        }
+
+    </script>
+
+</body>
+</html>
